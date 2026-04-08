@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IGCSE Subjects</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+    <style>
+        :root {
+        --header-bg: #555555;
+        --sidebar-bg: #8a8a8a;
+        --sidebar-pill: #5b5b5b;
+        --sidebar-pill-hover: #494949;
+        --content-overlay: rgba(0, 0, 0, 0.84);
+        --card-bg: rgba(110, 110, 110, 0.82);
+        --card-border: rgba(255, 255, 255, 0.08);
+        --button-bg: #282828;
+        --text-light: #f4f4f4;
+        }
+
+        * {
+        box-sizing: border-box;
+        }
+
+        html {
+        scroll-behavior: smooth;
+        }
+
+        body {
+        margin: 0;
+        font-family: 'Oswald', sans-serif;
+        background: #050505;
+        color: var(--text-light);
+        min-height: 100vh;
+        }
+
+        a {
+        text-decoration: none;
+        }
+
+        .site-header {
+        background: var(--header-bg);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .navbar {
+        --bs-navbar-padding-y: 0.9rem;
+        }
+
+        .brand {
+        color: #fff !important;
+        font-size: 2rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        }
+
+        .brand-mark {
+        width: 54px;
+        height: 54px;
+        border: 3px solid #ededed;
+        border-radius: 18px 18px 18px 4px;
+        position: relative;
+        flex: 0 0 54px;
+        }
+
+        .brand-mark::before {
+        content: "";
+        position: absolute;
+        inset: 7px;
+        border: 3px solid #ededed;
+        border-top-color: transparent;
+        border-right-color: transparent;
+        border-radius: 14px 14px 14px 4px;
+        }
+
+        .nav-link-top {
+        color: #f5f5f5 !important;
+        font-size: 1.45rem;
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.75rem 1rem !important;
+        }
+
+        .nav-link-top.active,
+        .nav-link-top:hover {
+        text-decoration: underline;
+        text-underline-offset: 6px;
+        }
+
+        .auth-btn {
+        background: var(--button-bg);
+        color: #fff;
+        border-radius: 20px;
+        padding: 0.8rem 1.6rem;
+        min-width: 120px;
+        text-align: center;
+        display: inline-block;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        font-size: 1.25rem;
+        transition: 0.25s ease;
+        }
+
+        .auth-btn:hover {
+        background: #1d1d1d;
+        color: #fff;
+        transform: translateY(-1px);
+        }
+
+        .page-wrap {
+        min-height: calc(100vh - 89px);
+        }
+
+        .sidebar {
+        background: var(--sidebar-bg);
+        min-height: 100%;
+        padding: 1rem;
+        }
+
+        .sidebar-title {
+        font-size: clamp(2rem, 2.7vw, 3rem);
+        line-height: 1.05;
+        background: rgba(255, 255, 255, 0.18);
+        border-radius: 22px;
+        padding: 1rem 1rem 0.9rem;
+        margin-bottom: 0.35rem;
+        }
+
+        .sidebar-subtitle {
+        font-size: 1.1rem;
+        text-align: center;
+        margin-bottom: 1.45rem;
+        color: #f2f2f2;
+        }
+
+        .sidebar-heading {
+        font-size: 1.85rem;
+        margin: 1.35rem 0 0.8rem;
+        }
+
+        .sidebar-link {
+        display: block;
+        width: 100%;
+        background: var(--sidebar-pill);
+        color: #fff;
+        border-radius: 18px;
+        padding: 0.85rem 1rem;
+        font-size: 1.52rem;
+        line-height: 1.1;
+        margin-bottom: 0.85rem;
+        border: 1px solid transparent;
+        transition: 0.25s ease;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+        color: #fff;
+        background: var(--sidebar-pill-hover);
+        text-decoration: underline;
+        text-underline-offset: 5px;
+        transform: translateX(3px);
+        border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .content-panel {
+        position: relative;
+        min-height: 100%;
+        padding: 2rem 2rem 3rem;
+        overflow: hidden;
+        background: #040404;
+        }
+
+        .content-panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(var(--content-overlay), rgba(0, 0, 0, 0.88)),
+            url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        z-index: 0;
+        }
+
+        .content-panel::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px);
+        background-size: 38px 38px;
+        opacity: 0.12;
+        z-index: 0;
+        mask-image: linear-gradient(to bottom, rgba(0,0,0,1), rgba(0,0,0,0.5));
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1), rgba(0,0,0,0.5));
+        }
+
+        .content-inner {
+        position: relative;
+        z-index: 1;
+        }
+
+        .subject-title {
+        font-size: clamp(2.4rem, 4vw, 4.4rem);
+        line-height: 1;
+        margin-bottom: 0.35rem;
+        }
+
+        .subject-rule {
+        width: 126px;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.74);
+        margin-bottom: 1.8rem;
+        }
+
+        .hero-row {
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.9rem;
+        }
+
+        .hero-card {
+        min-height: 190px;
+        border-radius: 30px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+        background: rgba(255,255,255,0.08);
+        }
+
+        .hero-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        }
+
+        .hero-left {
+        background: linear-gradient(135deg, rgba(205, 80, 116, 0.92), rgba(121, 29, 63, 0.9));
+        }
+
+        .hero-center {
+        min-height: 270px;
+        transform: scale(1.02);
+        z-index: 2;
+        }
+
+        .hero-right {
+        background: linear-gradient(135deg, rgba(178, 230, 242, 0.95), rgba(103, 190, 210, 0.9));
+        }
+
+        .hero-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 3.3rem;
+        color: rgba(255, 255, 255, 0.92);
+        text-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-arrow.left { left: 12px; }
+        .hero-arrow.right { right: 12px; }
+
+        .slider-dashes {
+        text-align: center;
+        font-size: 2.9rem;
+        line-height: 1;
+        letter-spacing: 5px;
+        margin-bottom: 0.25rem;
+        }
+
+        .topics-title {
+        text-align: center;
+        font-size: clamp(3rem, 5vw, 5.1rem);
+        line-height: 1;
+        margin-bottom: 1.7rem;
+        }
+
+        .topic-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 0 0 34px 34px;
+        padding: 1.35rem 1.2rem;
+        min-height: 270px;
+        text-align: center;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .topic-card h5 {
+        font-size: 1.55rem;
+        margin-bottom: 0.8rem;
+        }
+
+        .topic-card p {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        font-size: 0.98rem;
+        line-height: 1.8;
+        color: #f2f2f2;
+        }
+
+        .tab-pane {
+        animation: fadePane 0.4s ease;
+        }
+
+        @keyframes fadePane {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+        }
+
+        .mobile-sidebar-toggle {
+        position: fixed;
+        top: 96px;
+        right: 14px;
+        z-index: 1040;
+        width: 52px;
+        height: 52px;
+        border-radius: 10px;
+        border: 0;
+        background: rgba(35, 35, 35, 0.92);
+        color: #fff;
+        font-size: 1.7rem;
+        display: none;
+        }
+
+        .offcanvas,
+        .offcanvas-header,
+        .offcanvas-body {
+        background: var(--sidebar-bg);
+        color: #fff;
+        }
+
+        .offcanvas .btn-close {
+        filter: invert(1);
+        }
+
+        .modal-content {
+        border-radius: 24px;
+        border: 0;
+        overflow: hidden;
+        }
+
+        .auth-side {
+        background: linear-gradient(135deg, #1d1d1d, #343434);
+        color: #fff;
+        padding: 2rem;
+        min-height: 100%;
+        }
+
+        .auth-side h3 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        }
+
+        .auth-side p {
+        font-family: Arial, sans-serif;
+        line-height: 1.75;
+        color: #e8e8e8;
+        }
+
+        .auth-pane-wrap {
+        padding: 2rem;
+        }
+
+        .auth-tabs .nav-link {
+        color: #333;
+        font-weight: 600;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        border-radius: 0;
+        }
+
+        .auth-tabs .nav-link.active {
+        color: #000;
+        border-bottom-color: #333;
+        background: transparent;
+        }
+
+        .form-control,
+        .input-group-text {
+        border-radius: 14px;
+        min-height: 48px;
+        }
+
+        .input-group > .form-control,
+        .input-group > .input-group-text {
+        border-radius: 14px;
+        }
+
+        .submit-btn {
+        background: #1f1f1f;
+        color: #fff;
+        border: 0;
+        border-radius: 999px;
+        padding: 0.85rem 1.2rem;
+        font-weight: 600;
+        }
+
+        .submit-btn:hover {
+        background: #0f0f0f;
+        color: #fff;
+        }
+
+        @media (max-width: 991.98px) {
+        .navbar-collapse {
+            padding-top: 1rem;
+        }
+
+        .nav-link-top {
+            font-size: 1.15rem;
+        }
+
+        .auth-actions {
+            margin-top: 0.75rem;
+        }
+
+        .content-panel {
+            padding: 1.5rem 1rem 2.4rem;
+        }
+        }
+
+        @media (max-width: 767.98px) {
+        .desktop-sidebar-col {
+            display: none;
+        }
+
+        .mobile-sidebar-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand {
+            font-size: 1.65rem;
+        }
+
+        .brand-mark {
+            width: 45px;
+            height: 45px;
+            flex-basis: 45px;
+        }
+
+        .hero-center {
+            min-height: 220px;
+        }
+
+        .topic-card {
+            min-height: auto;
+        }
+
+        .auth-side {
+            display: none;
+        }
+
+        .auth-pane-wrap {
+            padding: 1.25rem;
+        }
+        }
+    </style>
+    </head>
+    <body>
+    <header class="site-header sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid px-lg-4">
+            <a class="navbar-brand brand" href="#homeTab">
+            <span class="brand-mark"></span>
+            <span>Tech <i class="bi bi-chevron-down fs-6"></i></span>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navContent" aria-controls="navContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navContent">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+                <li class="nav-item">
+                <a class="nav-link nav-link-top active" href="#homeTab">
+                    <i class="bi bi-house-door-fill"></i> Home
+                </a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link nav-link-top" href="#aboutSection">
+                    <i class="bi bi-people-fill"></i> About
+                </a>
+                </li>
+                <li class="nav-item dropdown">
+                <a class="nav-link nav-link-top dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-gear-fill"></i> Services
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                    <li><a class="dropdown-item" href="#">Educational Tech Products</a></li>
+                    <li><a class="dropdown-item" href="#">Virtual Learning Tools</a></li>
+                    <li><a class="dropdown-item" href="#">IGCSE Support Packs</a></li>
+                </ul>
+                </li>
+            </ul>
+
+            <div class="auth-actions d-flex flex-wrap gap-3">
+                <a href="#" class="auth-btn" data-bs-toggle="modal" data-bs-target="#authModal">Login</a>
+                <a href="#" class="auth-btn" data-bs-toggle="modal" data-bs-target="#authModal" onclick="showRegisterTab()">Resgister</a>
+            </div>
+            </div>
+        </div>
+        </nav>
+    </header>
+
+    <button class="mobile-sidebar-toggle d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <main class="container-fluid page-wrap" id="homeTab">
+        <div class="row g-0 h-100">
+        <aside class="col-md-3 col-xl-2 desktop-sidebar-col" data-aos="fade-right">
+            <div class="sidebar nav flex-column nav-pills me-0" id="desktopSubjectTabs" role="tablist" aria-orientation="vertical">
+            <div class="sidebar-title">IGCSE Subjects</div>
+            <div class="sidebar-subtitle">Educational Tech Products</div>
+
+            <h4 class="sidebar-heading">Core Subjects</h4>
+            <button class="sidebar-link active" id="english-tab" data-bs-toggle="pill" data-bs-target="#english-pane" type="button" role="tab" aria-controls="english-pane" aria-selected="true">English</button>
+            <button class="sidebar-link" id="math-tab" data-bs-toggle="pill" data-bs-target="#math-pane" type="button" role="tab" aria-controls="math-pane" aria-selected="false">Mathematics</button>
+            <button class="sidebar-link" id="science-tab" data-bs-toggle="pill" data-bs-target="#science-pane" type="button" role="tab" aria-controls="science-pane" aria-selected="false">Science</button>
+
+            <h4 class="sidebar-heading">Electives Subjects</h4>
+            <button class="sidebar-link" id="business-tab" data-bs-toggle="pill" data-bs-target="#business-pane" type="button" role="tab" aria-controls="business-pane" aria-selected="false">Business Studies</button>
+            <button class="sidebar-link" id="economics-tab" data-bs-toggle="pill" data-bs-target="#economics-pane" type="button" role="tab" aria-controls="economics-pane" aria-selected="false">Economics</button>
+            <button class="sidebar-link" id="accounting-tab" data-bs-toggle="pill" data-bs-target="#accounting-pane" type="button" role="tab" aria-controls="accounting-pane" aria-selected="false">Accounting</button>
+            <button class="sidebar-link" id="ict-tab" data-bs-toggle="pill" data-bs-target="#ict-pane" type="button" role="tab" aria-controls="ict-pane" aria-selected="false">ICT</button>
+            <button class="sidebar-link" id="cs-tab" data-bs-toggle="pill" data-bs-target="#cs-pane" type="button" role="tab" aria-controls="cs-pane" aria-selected="false">Computer Science</button>
+            </div>
+        </aside>
+
+        <section class="col-12 col-md-9 col-xl-10">
+            <div class="content-panel">
+            <div class="content-inner tab-content" id="subjectTabContent">
+
+                <div class="tab-pane fade show active" id="english-pane" role="tabpanel" aria-labelledby="english-tab" tabindex="0">
+                <h1 class="subject-title" data-aos="fade-up">English</h1>
+                <div class="subject-rule" data-aos="fade-up" data-aos-delay="80"></div>
+                <div class="row hero-row g-3 g-lg-0 position-relative mb-3">
+                    <div class="col-12 col-md-4 col-lg-3 offset-lg-1" data-aos="zoom-in-right"><div class="hero-card hero-left"><img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80" alt="English books"><span class="hero-arrow left"><i class="bi bi-chevron-left"></i></span></div></div>
+                    <div class="col-12 col-md-4 col-lg-4" data-aos="zoom-in" data-aos-delay="120"><div class="hero-card hero-center"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=80" alt="School building"></div></div>
+                    <div class="col-12 col-md-4 col-lg-3" data-aos="zoom-in-left" data-aos-delay="220"><div class="hero-card hero-right"><img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80" alt="English subject"><span class="hero-arrow right"><i class="bi bi-chevron-right"></i></span></div></div>
+                </div>
+                <div class="slider-dashes">---</div>
+                <div class="topics-title">3 Topics</div>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Reading Skills</h5><p>Students develop close reading, inference, and comprehension skills through prose, poetry, and nonfiction texts. This topic helps learners identify main ideas, analyse language choices, and respond critically to what they read.</p></div></div>
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Writing Techniques</h5><p>English writing focuses on structure, grammar, punctuation, and vocabulary. Learners practise descriptive, narrative, and argumentative writing so they can communicate clearly and effectively for academic and real-life purposes.</p></div></div>
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Speaking & Listening</h5><p>This area builds confidence in presentations, discussion, and spoken communication. Students learn to express ideas fluently, listen carefully to others, and adapt tone and language for different audiences and situations.</p></div></div>
+                </div>
+                </div>
+
+                <div class="tab-pane fade" id="math-pane" role="tabpanel" aria-labelledby="math-tab" tabindex="0">
+                <h1 class="subject-title">Mathematics</h1>
+                <div class="subject-rule"></div>
+                <div class="row hero-row g-3 g-lg-0 position-relative mb-3">
+                    <div class="col-12 col-md-4 col-lg-3 offset-lg-1"><div class="hero-card hero-left"><img src="https://images.unsplash.com/photo-1509228627152-72ae9ae6848d?auto=format&fit=crop&w=900&q=80" alt="Math notes"><span class="hero-arrow left"><i class="bi bi-chevron-left"></i></span></div></div>
+                    <div class="col-12 col-md-4 col-lg-4"><div class="hero-card hero-center"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80" alt="Mathematics learning"></div></div>
+                    <div class="col-12 col-md-4 col-lg-3"><div class="hero-card hero-right"><img src="https://images.unsplash.com/photo-1596495577886-d920f1fb7238?auto=format&fit=crop&w=900&q=80" alt="Geometry tools"><span class="hero-arrow right"><i class="bi bi-chevron-right"></i></span></div></div>
+                </div>
+                <div class="slider-dashes">---</div>
+                <div class="topics-title">3 Topics</div>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Algebra</h5><p>Algebra introduces expressions, equations, functions, and graphs. Students learn how to solve problems systematically, recognise mathematical patterns, and apply symbolic methods to practical situations.</p></div></div>
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Geometry & Measure</h5><p>This topic includes angles, shapes, area, volume, transformations, and mensuration. Learners understand spatial reasoning and use formulas accurately in both abstract and real-world contexts.</p></div></div>
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Statistics & Probability</h5><p>Students interpret data, calculate averages, and evaluate chance. The topic strengthens decision-making through charts, tables, and probability models that support logical and evidence-based thinking.</p></div></div>
+                </div>
+                </div>
+
+                <div class="tab-pane fade" id="science-pane" role="tabpanel" aria-labelledby="science-tab" tabindex="0">
+                <h1 class="subject-title">Science</h1>
+                <div class="subject-rule"></div>
+                <div class="row hero-row g-3 g-lg-0 position-relative mb-3">
+                    <div class="col-12 col-md-4 col-lg-3 offset-lg-1"><div class="hero-card hero-left"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80" alt="Science lab"><span class="hero-arrow left"><i class="bi bi-chevron-left"></i></span></div></div>
+                    <div class="col-12 col-md-4 col-lg-4"><div class="hero-card hero-center"><img src="https://images.unsplash.com/photo-1532187643603-ba119ca4109e?auto=format&fit=crop&w=1200&q=80" alt="Science research"></div></div>
+                    <div class="col-12 col-md-4 col-lg-3"><div class="hero-card hero-right"><img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=900&q=80" alt="Microscope"><span class="hero-arrow right"><i class="bi bi-chevron-right"></i></span></div></div>
+                </div>
+                <div class="slider-dashes">---</div>
+                <div class="topics-title">3 Topics</div>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Biology</h5><p>Biology covers living organisms, cells, ecosystems, and human body systems. Students explore how life functions and how organisms interact with each other and with their environments.</p></div></div>
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Chemistry</h5><p>This area focuses on matter, atoms, bonding, reactions, and chemical calculations. Learners investigate substances and changes through observation, explanation, and experimental evidence.</p></div></div>
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Physics</h5><p>Physics introduces energy, forces, motion, electricity, waves, and space. Students learn how scientific laws explain natural phenomena and how these ideas apply to modern technology.</p></div></div>
+                </div>
+                </div>
+
+                <div class="tab-pane fade" id="business-pane" role="tabpanel" aria-labelledby="business-tab" tabindex="0">
+                <h1 class="subject-title">Business Studies</h1>
+                <div class="subject-rule"></div>
+                <div class="row hero-row g-3 g-lg-0 position-relative mb-3">
+                    <div class="col-12 col-md-4 col-lg-3 offset-lg-1"><div class="hero-card hero-left"><img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=900&q=80" alt="Business planning"><span class="hero-arrow left"><i class="bi bi-chevron-left"></i></span></div></div>
+                    <div class="col-12 col-md-4 col-lg-4"><div class="hero-card hero-center"><img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80" alt="Business meeting"></div></div>
+                    <div class="col-12 col-md-4 col-lg-3"><div class="hero-card hero-right"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80" alt="Office work"><span class="hero-arrow right"><i class="bi bi-chevron-right"></i></span></div></div>
+                </div>
+                <div class="slider-dashes">---</div>
+                <div class="topics-title">3 Topics</div>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Enterprise</h5><p>Students discover how businesses start, identify needs in the market, and turn ideas into practical products or services. This topic encourages innovation, initiative, and entrepreneurial thinking.</p></div></div>
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Marketing</h5><p>Marketing explains how businesses attract and retain customers using product design, pricing, promotion, and distribution. Learners analyse target markets and the importance of customer satisfaction.</p></div></div>
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Operations & People</h5><p>This section looks at production, customer service, human resources, and organisational structure. Students understand how effective management supports growth and long-term business success.</p></div></div>
+                </div>
+                </div>
+
+                <div class="tab-pane fade" id="economics-pane" role="tabpanel" aria-labelledby="economics-tab" tabindex="0">
+                <h1 class="subject-title">Economics</h1>
+                <div class="subject-rule"></div>
+                <div class="row hero-row g-3 g-lg-0 position-relative mb-3">
+                    <div class="col-12 col-md-4 col-lg-3 offset-lg-1"><div class="hero-card hero-left"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80" alt="Economics charts"><span class="hero-arrow left"><i class="bi bi-chevron-left"></i></span></div></div>
+                    <div class="col-12 col-md-4 col-lg-4"><div class="hero-card hero-center"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="Economics data"></div></div>
+                    <div class="col-12 col-md-4 col-lg-3"><div class="hero-card hero-right"><img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80" alt="Financial growth"><span class="hero-arrow right"><i class="bi bi-chevron-right"></i></span></div></div>
+                </div>
+                <div class="slider-dashes">---</div>
+                <div class="topics-title">3 Topics</div>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Basic Economic Problem</h5><p>Learners explore scarcity, choice, and opportunity cost. They understand why resources are limited and how individuals, firms, and governments must make decisions about production and consumption.</p></div></div>
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Markets</h5><p>This topic explains demand, supply, price changes, and competition. Students examine how markets work and how economic behaviour shapes outcomes for consumers and producers.</p></div></div>
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>National Economy</h5><p>Students learn about inflation, unemployment, economic growth, and government policy. The subject builds an understanding of how countries manage economic performance and development.</p></div></div>
+                </div>
+                </div>
+
+                <div class="tab-pane fade" id="accounting-pane" role="tabpanel" aria-labelledby="accounting-tab" tabindex="0">
+                <h1 class="subject-title">Accounting</h1>
+                <div class="subject-rule"></div>
+                <div class="row hero-row g-3 g-lg-0 position-relative mb-3">
+                    <div class="col-12 col-md-4 col-lg-3 offset-lg-1"><div class="hero-card hero-left"><img src="https://images.unsplash.com/photo-1554224154-22dec7ec8818?auto=format&fit=crop&w=900&q=80" alt="Accounting books"><span class="hero-arrow left"><i class="bi bi-chevron-left"></i></span></div></div>
+                    <div class="col-12 col-md-4 col-lg-4"><div class="hero-card hero-center"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80" alt="Accounting analysis"></div></div>
+                    <div class="col-12 col-md-4 col-lg-3"><div class="hero-card hero-right"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80" alt="Financial records"><span class="hero-arrow right"><i class="bi bi-chevron-right"></i></span></div></div>
+                </div>
+                <div class="slider-dashes">---</div>
+                <div class="topics-title">3 Topics</div>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Bookkeeping</h5><p>Students record transactions using journals, ledgers, and trial balances. This topic builds the foundation for accuracy, consistency, and an organised approach to financial information.</p></div></div>
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Financial Statements</h5><p>Learners prepare income statements and statements of financial position. They understand how businesses report performance and financial health to owners and other stakeholders.</p></div></div>
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Analysis & Evaluation</h5><p>This area develops the ability to interpret accounting data using ratios and comparisons. Students evaluate profitability, liquidity, and efficiency to support better decision-making.</p></div></div>
+                </div>
+                </div>
+
+                <div class="tab-pane fade" id="ict-pane" role="tabpanel" aria-labelledby="ict-tab" tabindex="0">
+                <h1 class="subject-title">ICT</h1>
+                <div class="subject-rule"></div>
+                <div class="row hero-row g-3 g-lg-0 position-relative mb-3">
+                    <div class="col-12 col-md-4 col-lg-3 offset-lg-1"><div class="hero-card hero-left"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="ICT devices"><span class="hero-arrow left"><i class="bi bi-chevron-left"></i></span></div></div>
+                    <div class="col-12 col-md-4 col-lg-4"><div class="hero-card hero-center"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=80" alt="Technology learning"></div></div>
+                    <div class="col-12 col-md-4 col-lg-3"><div class="hero-card hero-right"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="Digital tools"><span class="hero-arrow right"><i class="bi bi-chevron-right"></i></span></div></div>
+                </div>
+                <div class="slider-dashes">---</div>
+                <div class="topics-title">3 Topics</div>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Digital Systems</h5><p>Students learn how computers process, store, and present information. This topic introduces hardware, software, data formats, and the essential role of digital systems in modern education and work.</p></div></div>
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Networks & Communication</h5><p>ICT networking explains the internet, online communication, security, and file sharing. Learners understand how data travels between devices and how safe digital behaviour protects users.</p></div></div>
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Applications of ICT</h5><p>This area focuses on spreadsheets, databases, presentations, and word processing. Students apply digital tools to solve problems, organise information, and improve productivity across subjects.</p></div></div>
+                </div>
+                </div>
+
+                <div class="tab-pane fade" id="cs-pane" role="tabpanel" aria-labelledby="cs-tab" tabindex="0">
+                <h1 class="subject-title">Computer Science</h1>
+                <div class="subject-rule"></div>
+                <div class="row hero-row g-3 g-lg-0 position-relative mb-3">
+                    <div class="col-12 col-md-4 col-lg-3 offset-lg-1"><div class="hero-card hero-left"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80" alt="Programming"><span class="hero-arrow left"><i class="bi bi-chevron-left"></i></span></div></div>
+                    <div class="col-12 col-md-4 col-lg-4"><div class="hero-card hero-center"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80" alt="Coding screen"></div></div>
+                    <div class="col-12 col-md-4 col-lg-3"><div class="hero-card hero-right"><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=80" alt="Computer science"><span class="hero-arrow right"><i class="bi bi-chevron-right"></i></span></div></div>
+                </div>
+                <div class="slider-dashes">---</div>
+                <div class="topics-title">3 Topics</div>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Problem Solving</h5><p>Students break problems into steps, design algorithms, and use flowcharts or pseudocode. This topic strengthens logical thinking and prepares learners to create efficient computational solutions.</p></div></div>
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Programming</h5><p>Programming introduces sequence, selection, iteration, variables, and arrays. Learners write and test code while developing the discipline needed to debug and improve solutions effectively.</p></div></div>
+                    <div class="col-md-6 col-xl-4"><div class="topic-card"><h5>Data Representation</h5><p>This topic explains binary, logic, file storage, and computer architecture. Students understand how machines handle data internally and why these concepts are central to computing systems.</p></div></div>
+                </div>
+                </div>
+
+            </div>
+            </div>
+        </section>
+        </div>
+    </main>
+
+    <section class="py-5 bg-dark text-light" id="aboutSection">
+        <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+            <h2 class="mb-3">About QTech Learning</h2>
+            <p class="mb-0" style="font-family: Arial, sans-serif; line-height: 1.9; color: #e8e8e8;">
+                QTech Learning is designed to support IGCSE students with structured subject pages, modern educational design, and practical learning information. The layout follows your PDF closely: a top navigation bar, a left subject menu, and a main content area showing the active subject with three topic cards.
+            </p>
+            </div>
+            <div class="col-lg-6">
+            <div class="p-4 rounded-4 border border-secondary">
+                <h4>What this version includes</h4>
+                <ul style="font-family: Arial, sans-serif; line-height: 1.9;">
+                <li>Linked subject navigation using Bootstrap tab panes</li>
+                <li>Styled login and register modal</li>
+                <li>Desktop sidebar and mobile offcanvas menu</li>
+                <li>Subject information added for all 8 pages from the PDF layout</li>
+                </ul>
+            </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+        <div class="offcanvas-header">
+        <div>
+            <h5 class="mb-1" id="mobileSidebarLabel">IGCSE Subjects</h5>
+            <div>Educational Tech Products</div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body nav flex-column nav-pills" id="mobileSubjectTabs" role="tablist">
+        <h4 class="sidebar-heading mt-0">Core Subjects</h4>
+        <button class="sidebar-link active" data-bs-toggle="pill" data-bs-target="#english-pane" type="button" data-bs-dismiss="offcanvas">English</button>
+        <button class="sidebar-link" data-bs-toggle="pill" data-bs-target="#math-pane" type="button" data-bs-dismiss="offcanvas">Mathematics</button>
+        <button class="sidebar-link" data-bs-toggle="pill" data-bs-target="#science-pane" type="button" data-bs-dismiss="offcanvas">Science</button>
+        <h4 class="sidebar-heading">Electives Subjects</h4>
+        <button class="sidebar-link" data-bs-toggle="pill" data-bs-target="#business-pane" type="button" data-bs-dismiss="offcanvas">Business Studies</button>
+        <button class="sidebar-link" data-bs-toggle="pill" data-bs-target="#economics-pane" type="button" data-bs-dismiss="offcanvas">Economics</button>
+        <button class="sidebar-link" data-bs-toggle="pill" data-bs-target="#accounting-pane" type="button" data-bs-dismiss="offcanvas">Accounting</button>
+        <button class="sidebar-link" data-bs-toggle="pill" data-bs-target="#ict-pane" type="button" data-bs-dismiss="offcanvas">ICT</button>
+        <button class="sidebar-link" data-bs-toggle="pill" data-bs-target="#cs-pane" type="button" data-bs-dismiss="offcanvas">Computer Science</button>
+        </div>
+    </div>
+
+    <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content shadow-lg">
+            <div class="row g-0">
+            <div class="col-md-5">
+                <div class="auth-side h-100">
+                <h3>Welcome Back</h3>
+                <p>
+                    Sign in to continue accessing your IGCSE subjects, saved resources, and learning tools. New users can create an account in seconds using the register tab.
+                </p>
+                <div class="mt-4 pt-2">
+                    <h5>Why create an account?</h5>
+                    <ul style="font-family: Arial, sans-serif; line-height: 1.9; padding-left: 1.2rem;">
+                    <li>Save subject preferences</li>
+                    <li>Track learning progress</li>
+                    <li>Access future downloadable resources</li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+            <div class="col-md-7">
+                <div class="auth-pane-wrap">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="mb-0 fw-bold">Account</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <ul class="nav nav-tabs auth-tabs mb-4" id="authTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="login-tab-btn" data-bs-toggle="tab" data-bs-target="#login-pane" type="button" role="tab">Login</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="register-tab-btn" data-bs-toggle="tab" data-bs-target="#register-pane" type="button" role="tab">Register</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="login-pane" role="tabpanel">
+                    <form>
+                        <div class="mb-3">
+                        <label class="form-label">Email or Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input type="text" class="form-control" placeholder="Enter your email or username" />
+                        </div>
+                        </div>
+                        <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input type="password" class="form-control" placeholder="Enter your password" />
+                        </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3" style="font-family: Arial, sans-serif; font-size: 0.95rem;">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rememberMe" />
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <a href="#" class="text-dark">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="submit-btn w-100">Login</button>
+                    </form>
+                    </div>
+
+                    <div class="tab-pane fade" id="register-pane" role="tabpanel">
+                    <form>
+                        <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-control" placeholder="First name" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-control" placeholder="Last name" />
+                        </div>
+                        </div>
+                        <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" placeholder="Enter your email" />
+                        </div>
+                        <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" class="form-control" placeholder="Choose a username" />
+                        </div>
+                        <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" placeholder="Create password" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" placeholder="Confirm password" />
+                        </div>
+                        </div>
+                        <div class="form-check mb-3" style="font-family: Arial, sans-serif;">
+                        <input class="form-check-input" type="checkbox" id="agreeTerms" />
+                        <label class="form-check-label" for="agreeTerms">I agree to the terms and privacy policy.</label>
+                        </div>
+                        <button type="submit" class="submit-btn w-100">Create Account</button>
+                    </form>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 900, once: true, easing: 'ease-in-out' });
+
+        function showRegisterTab() {
+        setTimeout(function () {
+            const registerTrigger = document.querySelector('#register-tab-btn');
+            if (registerTrigger) {
+            bootstrap.Tab.getOrCreateInstance(registerTrigger).show();
+            }
+        }, 120);
+        }
+
+        document.querySelectorAll('#mobileSubjectTabs .sidebar-link').forEach(function (button) {
+        button.addEventListener('click', function () {
+            const targetSelector = button.getAttribute('data-bs-target');
+            const desktopTrigger = document.querySelector('#desktopSubjectTabs [data-bs-target="' + targetSelector + '"]');
+            if (desktopTrigger) {
+            bootstrap.Tab.getOrCreateInstance(desktopTrigger).show();
+            }
+        });
+        });
+    </script>
+</body>
+</html>
